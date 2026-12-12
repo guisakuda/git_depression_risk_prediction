@@ -1,115 +1,113 @@
-Predição de Depressão em Estudantes
+# Student Depression Risk Prediction
 
-Sobre o projeto
+Projeto de análise exploratória e modelagem preditiva para investigar fatores associados à depressão em estudantes e avaliar modelos capazes de identificar padrões relacionados à variável-alvo `Depression`.
 
-Este projeto utiliza técnicas de Ciência de Dados e Machine Learning para analisar fatores associados à depressão em estudantes e desenvolver modelos capazes de identificar padrões relacionados à variável Depression.
+O projeto está organizado em três notebooks, que cobrem desde a exploração dos dados até a avaliação e interpretação de um modelo registrado no MLflow.
 
-O desenvolvimento foi dividido em três notebooks, contemplando desde a análise exploratória até a avaliação e interpretação dos modelos treinados.
+## Estrutura do projeto
 
-Estrutura do projeto
+```text
+.
+├── eda.ipynb
+├── model_mlflow.ipynb
+├── model_mlflow_analise.ipynb
+└── README.md
+```
 
-1. Análise Exploratória — eda.ipynb
+## Notebooks
 
-Etapa dedicada à exploração e compreensão do conjunto de dados.
+### 1. `eda.ipynb` — Análise exploratória dos dados
 
-Principais atividades:
-
-Inspeção da estrutura e qualidade dos dados;
-
-Análise de valores ausentes;
-
-Estatísticas descritivas;
-
-Análise da distribuição das variáveis categóricas, numéricas e binárias;
-
-Comparação das variáveis em relação à ocorrência de depressão;
-
-Aplicação de testes estatísticos, incluindo Qui-quadrado e teste t de Welch;
-
-Análise das relações entre variáveis numéricas.
-
-2. Modelagem e MLflow — model_mlflow.ipynb
-
-Etapa de desenvolvimento, treinamento e comparação dos algoritmos de Machine Learning.
+Etapa de exploração e compreensão da base de estudantes.
 
 Principais atividades:
+- Inspeção da estrutura e dos tipos das variáveis;
+- Verificação da qualidade dos dados e de valores ausentes;
+- Estatísticas descritivas;
+- Análise das distribuições das variáveis;
+- Comparação de características entre estudantes com e sem depressão;
+- Testes estatísticos, incluindo qui-quadrado e teste t de Welch;
+- Análise de relações entre variáveis numéricas.
 
-Preparação e transformação das variáveis;
+### 2. `model_mlflow.ipynb` — Treinamento e rastreamento dos modelos
 
-Tratamento de valores ausentes;
-
-Separação dos conjuntos de treino e teste;
-
-Treinamento e comparação de diferentes classificadores:
-
-Dummy Classifier;
-
-Decision Tree;
-
-Random Forest;
-
-XGBoost;
-
-LightGBM.
-
-Otimização de hiperparâmetros com RandomizedSearchCV;
-
-Avaliação dos modelos por meio de métricas de classificação;
-
-Registro de parâmetros, métricas e artefatos no MLflow;
-
-Registro dos modelos no Model Registry.
-
-3. Avaliação e interpretação — model_mlflow_analise.ipynb
-
-Etapa dedicada à avaliação detalhada do modelo selecionado e à interpretação de suas previsões.
+Etapa de preparação dos dados, treinamento, avaliação e registro dos experimentos.
 
 Principais atividades:
+- Pré-processamento das variáveis;
+- Separação dos dados em conjuntos de treino e teste;
+- Treinamento e comparação de modelos:
+  - Dummy Classifier;
+  - Decision Tree;
+  - Random Forest;
+  - XGBoost;
+  - LightGBM;
+- Ajuste de hiperparâmetros com `RandomizedSearchCV`;
+- Avaliação dos modelos por métricas de classificação;
+- Rastreamento de parâmetros, métricas e artefatos com MLflow;
+- Registro de modelos no MLflow Model Registry.
 
-Recuperação do modelo registrado no MLflow;
+### 3. `model_mlflow_analise.ipynb` — Análise e interpretação do modelo
 
-Geração de probabilidades de classificação;
+Etapa dedicada à avaliação mais detalhada do modelo registrado no MLflow.
 
-Análise da curva ROC e da métrica AUC;
+Principais atividades:
+- Carregamento do modelo registrado no MLflow;
+- Análise da curva ROC e da métrica AUC;
+- Seleção de limiar de classificação utilizando o índice de Youden;
+- Avaliação por matriz de confusão e relatório de classificação;
+- Interpretação das previsões com SHAP;
+- Análise da importância global das variáveis e de suas contribuições para as previsões.
 
-Seleção do limiar de classificação pelo índice de Youden;
+## Tecnologias utilizadas
 
-Avaliação no conjunto de teste por meio da matriz de confusão e métricas de classificação;
+- **Python** — linguagem de programação;
+- **Pandas e NumPy** — manipulação e preparação dos dados;
+- **Matplotlib e Seaborn** — visualização de dados;
+- **Scikit-learn** — pré-processamento, treinamento e avaliação;
+- **XGBoost e LightGBM** — algoritmos de machine learning;
+- **MLflow** — rastreamento de experimentos e registro de modelos;
+- **SHAP** — interpretação das previsões.
 
-Interpretação das variáveis utilizando SHAP;
+## Como executar
 
-Análise da importância global e da contribuição das variáveis nas previsões.
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/guisakuda/git_depression_risk_prediction.git
+   ```
 
-Tecnologias utilizadas
+2. Acesse a pasta do projeto:
+   ```bash
+   cd git_depression_risk_prediction
+   ```
 
-Python: linguagem principal do projeto.
+3. Instale as dependências utilizadas nos notebooks. Caso exista um arquivo `requirements.txt`, execute:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Pandas e NumPy: manipulação e análise dos dados.
+4. Abra os notebooks em Jupyter Notebook, JupyterLab ou VS Code e execute as etapas na sequência:
+   1. `eda.ipynb`
+   2. `model_mlflow.ipynb`
+   3. `model_mlflow_analise.ipynb`
 
-Matplotlib e Seaborn: visualização de dados.
+> **Observação:** a execução dos notebooks depende da disponibilidade da base de dados e da configuração do ambiente Python. Os caminhos dos arquivos de dados e do MLflow podem precisar ser ajustados conforme o ambiente.
 
-Scikit-learn: pré-processamento, treinamento, otimização e avaliação dos modelos.
+## MLflow e arquivos locais
 
-XGBoost e LightGBM: algoritmos de classificação.
+O MLflow pode gerar arquivos e diretórios locais, como `mlruns/` e `mlflow.db`, utilizados para armazenar informações de experimentos e rastreamento.
 
-MLflow: rastreamento de experimentos, registro e gerenciamento de modelos.
+Esses arquivos são artefatos de execução e, em geral, não precisam ser versionados no Git. Para mantê-los fora do repositório, inclua no `.gitignore`:
 
-SHAP: interpretação das previsões do modelo.
+```gitignore
+mlruns/
+mlflow.db
+mlflow.db-wal
+mlflow.db-shm
+```
 
-Fluxo de desenvolvimento
+Se for necessário preservar o histórico de experimentos, faça backup desses arquivos separadamente.
 
-Exploração e compreensão dos dados.
+## Observação sobre o uso dos resultados
 
-Preparação das variáveis e definição da estratégia de modelagem.
-
-Treinamento e comparação dos algoritmos.
-
-Registro dos experimentos e modelos no MLflow.
-
-Seleção e recuperação do modelo para avaliação detalhada.
-
-Interpretação dos resultados com SHAP.
-
-Observação
-
-O projeto possui finalidade analítica e educacional. Os resultados representam padrões identificados no conjunto de dados e não devem ser interpretados como diagnóstico clínico ou evidência de causalidade.
+Este projeto tem finalidade analítica e educacional. Os padrões identificados na base não estabelecem relações causais e as previsões dos modelos não devem ser utilizadas como diagnóstico clínico ou substituto de avaliação profissional.
