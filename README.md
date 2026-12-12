@@ -1,3 +1,9 @@
+NÃO FINALIZADO
+PROXIMOS PASSOS: 
+- Fazer as conclusões do achados no eda
+- gerar requirements.txt
+- talvez valha criar yaml para criar env 
+
 # Student Depression Risk Prediction
 
 Projeto de análise exploratória e modelagem preditiva para investigar fatores associados à depressão em estudantes e avaliar modelos capazes de identificar padrões relacionados à variável-alvo `Depression`.
