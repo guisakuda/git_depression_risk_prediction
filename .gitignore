@@ -1,0 +1,10 @@
+# MLflow
+mlflow.db
+mlflow.db-wal
+mlflow.db-shm
+mlruns/
+
+# Modelos e artefatos
+artifacts/
+*.pkl
+*.joblib
